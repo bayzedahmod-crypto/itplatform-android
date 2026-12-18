@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.itplatform.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.itplatform.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            def storeFilePath = project.findProperty("android.injected.signing.store.file")
+            if (storeFilePath) {
+                storeFile file(storeFilePath)
+            }
+            storePassword System.getenv("STORE_PASSWORD") ?: project.findProperty("android.injected.signing.store.password")
+            keyAlias System.getenv("KEY_ALIAS") ?: project.findProperty("android.injected.signing.key.alias")
+            keyPassword System.getenv("KEY_PASSWORD") ?: project.findProperty("android.injected.signing.key.password")
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+}
